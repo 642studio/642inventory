@@ -1,0 +1,132 @@
+I want you to generate the foundation of a complete web application called **642 Inventory**, designed for a creative studio (642 Studio).  
+This app will manage equipment, cables, PC parts, tools, adaptors and storage boxes.  
+The final output must be fully runnable on Replit and include front-end, back-end, database structure, and QR generation.
+
+---
+
+### CORE GOAL
+Build an MVP of an **inventory management system** with:
+
+1. **Boxes** (containers that hold items)
+2. **Items** (cables, tools, PC parts, etc.)
+3. **Automatic classification** (AI or rule-based)
+4. **Automatic ID generation** (C-CBL-01, ITEM-0001…)
+5. **Automatic QR code generation**
+6. **Check-in / Check-out system**
+7. **Inventory dashboard**
+8. **Clean UI**
+9. **API endpoints** compatible with Replit hosting
+
+---
+
+### TECH REQUIREMENTS
+- Build in **Node.js + Express**
+- Use **Replit DB** or a JSON-based local DB for MVP
+- Use **HTML + Tailwind** or lightweight React interface (you choose best for MVP)
+- Use **qrcode** npm package for QR generation
+- Keep architecture modular (controllers, routes, utils)
+- Everything must be runnable immediately on Replit
+
+---
+
+### DATA MODEL
+
+#### BOXES
+- box_id (string, primary key, example: C-CBL-01)
+- name
+- category
+- level (shelf level)
+- description
+- qr_url
+- created_at
+
+#### ITEMS
+- item_id (ITEM-XXXX)
+- name
+- category
+- box_id → references BOXES
+- condition
+- notes
+- qr_url
+- created_at
+
+#### MOVEMENTS
+- movement_id (auto increment)
+- item_id
+- type (checkin / checkout)
+- user
+- project
+- date
+- notes
+
+---
+
+### FEATURES TO IMPLEMENT
+
+#### 1. Add Box
+POST /addBox  
+Auto-generate box_id  
+Generate QR with link: /box/{box_id}
+
+#### 2. Add Item
+POST /addItem  
+Auto classify using rules:
+- HDMI → cables/video
+- USB-C → cables
+- NVMe/SSD → PC
+- RAM → PC
+- XLR → audio
+- screwdriver / allen → tools
+Use AI fallback function (stub) for future integration  
+Auto-assign box if category matches existing box  
+Auto-generate item_id  
+Generate QR with link: /item/{item_id}
+
+#### 3. GET routes
+/getBoxes  
+/getItems  
+/getBox/:box_id  
+/getItem/:item_id  
+
+#### 4. Check In / Check Out
+POST /item/:id/checkin  
+POST /item/:id/checkout  
+
+#### 5. Dashboard UI
+A minimal web interface with:
+- Add Box form
+- Add Item form
+- Table of Boxes
+- Table of Items
+- QR preview button
+
+Should include Tailwind and clean layout.
+
+---
+
+### FILE STRUCTURE
+/server.js  
+/routes/*.js  
+/controllers/*.js  
+/utils/idGenerator.js  
+/utils/classifier.js  
+/utils/qrGenerator.js  
+/public/index.html  
+/public/styles.css (Tailwind)  
+
+---
+
+### DELIVERABLE REQUIREMENTS
+You must output:
+- All source code for each file
+- Instructions on how to run it in Replit
+- Automatic installation of dependencies
+
+The final app must be ready to paste into Replit and run immediately.
+
+---
+
+### STYLE
+Use clean, modern code.  
+Comment clearly.  
+Write like a senior full-stack engineer.  
